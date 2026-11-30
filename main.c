@@ -1,6 +1,8 @@
-#include <muk/hello_world.h>
+
+
+#include <stdio.h>
 
 int main(void)
 {
-    muk_hello_world();
+    printf("Hello, world!");
 }
