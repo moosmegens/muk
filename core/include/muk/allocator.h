@@ -2,6 +2,7 @@
 #define MUK_ALLOCATOR_H
 
 #include <muk/bool.h>
+#include <muk/compiler.h>
 
 #include <stddef.h>
 
@@ -26,18 +27,18 @@ typedef struct muk_allocator
 } muk_allocator;
 
 
-static inline void* muk_allocator_allocate(const muk_allocator* a, size_t size, size_t alignment)
+MUK_INLINE void* muk_allocator_allocate(const muk_allocator* a, size_t size, size_t alignment)
 {
     return a->ops->allocate(a->data, size, alignment);
 }
 
-static inline void muk_allocator_deallocate(const muk_allocator* a, void* ptr, size_t size, size_t alignment)
+MUK_INLINE void muk_allocator_deallocate(const muk_allocator* a, void* ptr, size_t size, size_t alignment)
 {
     if (ptr)
         a->ops->deallocate(a->data, ptr, size, alignment);
 }
 
-static inline muk_bool muk_allocator_resize(
+MUK_INLINE muk_bool muk_allocator_resize(
     const muk_allocator* a, void* ptr, size_t old_size, size_t new_size, size_t alignment)
 {
     return a->ops->resize

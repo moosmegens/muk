@@ -18,7 +18,7 @@ typedef struct muk_view
 } muk_view;
 
 
-static inline muk_span muk_span_new(void* data, const size_t size)
+MUK_INLINE muk_span muk_span_new(void* data, const size_t size)
 {
     muk_span s;
     s.data = (unsigned char*)data;
@@ -26,7 +26,7 @@ static inline muk_span muk_span_new(void* data, const size_t size)
     return s;
 }
 
-static inline muk_view muk_view_new(const void* data, const size_t size)
+MUK_INLINE muk_view muk_view_new(const void* data, const size_t size)
 {
     muk_view v;
     v.data = (const unsigned char*)data;
@@ -34,7 +34,7 @@ static inline muk_view muk_view_new(const void* data, const size_t size)
     return v;
 }
 
-static inline muk_view muk_span_as_view(const muk_span s)
+MUK_INLINE muk_view muk_span_as_view(const muk_span s)
 {
     return muk_view_new(s.data, s.size);
 }
