@@ -3,12 +3,14 @@
 
 
 
-typedef int muk_result;
-
-enum muk_result
+typedef enum muk_result
 {
-    MUK_OK
-};
+    MUK_RESULT_SUCCESS = 0,
+
+    MUK_RESULT_ALLOCATION_FAILED,
+    MUK_RESULT_OUT_OF_BOUNDS,
+    MUK_RESULT_INVALID_ARGUMENT
+} muk_result;
 
 
 

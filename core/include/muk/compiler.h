@@ -23,6 +23,13 @@
 
 #define MUK_COMPILER_GNU_LIKE (MUK_COMPILER_GCC || MUK_COMPILER_CLANG)
 
+#ifndef MUK_COMPILER_EXTENSIONS
+    #define MUK_COMPILER_EXTENSIONS 0
+#endif
+
+#define MUK_EXT_GNU  (MUK_COMPILER_EXTENSIONS && MUK_COMPILER_GNU_LIKE)
+#define MUK_EXT_MSVC (MUK_COMPILER_EXTENSIONS && MUK_COMPILER_MSVC)
+
 
 #ifndef __cplusplus
 
@@ -163,17 +170,21 @@
 
 
 #ifndef MUK_INLINE
-    #if MUK_COMPILER_MSVC
+    #if MUK_EXT_GNU
+        #define MUK_INLINE static __inline__
+    #elif MUK_EXT_MSVC
         #define MUK_INLINE static __inline
-    #else
+    #elif MUK_HAS_C99
         #define MUK_INLINE static inline
+    #else
+        #define MUK_INLINE static
     #endif
 #endif
 
 #ifndef MUK_NOINLINE
-    #if MUK_COMPILER_GNU_LIKE
+    #if MUK_EXT_GNU
         #define MUK_NOINLINE __attribute__((noinline))
-    #elif MUK_COMPILER_MSVC
+    #elif MUK_EXT_MSVC
         #define MUK_NOINLINE __declspec(noinline)
     #else
         #define MUK_NOINLINE
@@ -181,7 +192,7 @@
 #endif
 
 #ifndef MUK_COLD
-    #if MUK_COMPILER_GNU_LIKE
+    #if MUK_EXT_GNU
         #define MUK_COLD __attribute__((cold, noinline))
     #else
         #define MUK_COLD MUK_NOINLINE
@@ -189,7 +200,7 @@
 #endif
 
 #ifndef MUK_LIKELY
-    #if MUK_COMPILER_GNU_LIKE
+    #if MUK_EXT_GNU
         #define MUK_LIKELY(x) __builtin_expect(!!(x), 1)
     #else
         #define MUK_LIKELY(x) (x)
@@ -197,7 +208,7 @@
 #endif
 
 #ifndef MUK_UNLIKELY
-    #if MUK_COMPILER_GNU_LIKE
+    #if MUK_EXT_GNU
         #define MUK_UNLIKELY(x) __builtin_expect(!!(x), 0)
     #else
         #define MUK_UNLIKELY(x) (x)
