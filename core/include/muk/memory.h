@@ -22,6 +22,6 @@ MUK_INLINE void muk_memory_copy(void* dst, const void* src, size_t size)
 
 void muk_memory_fill(void* dst, unsigned char value, size_t size);
 
-
+int muk_memory_compare(const void* a, const void* b, size_t size);
 
 #endif /* MUK_MEMORY_H */

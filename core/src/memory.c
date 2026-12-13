@@ -34,7 +34,7 @@ void muk_memory_move(void* dst, const void* src, size_t size)
 
     if (size == 0)
         return;
-    
+
     for (i = 1; i < size; ++i)
     {
         if (d == s + i)
@@ -56,4 +56,23 @@ void muk_memory_fill(void* dst, unsigned char value, size_t size)
 
     while (size--)
         *d++ = value;
+}
+
+int muk_memory_compare(const void* a, const void* b, size_t size)
+{
+    const unsigned char* x = (const unsigned char*)a;
+    const unsigned char* y = (const unsigned char*)b;
+
+    if (size == 0)
+        return 0;
+
+    while (size--)
+    {
+        if (*x != *y)
+            return *x < *y ? -1 : 1;
+
+        ++x;
+        ++y;
+    }
+    return 0;
 }
